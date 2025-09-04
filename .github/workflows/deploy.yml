@@ -1,25 +1,13 @@
 name: Deployment
 
-on:
-  push:
-    branches:
-      - signatures-adapter
-  workflow_run:
-    workflows:
-      - Continuous Integration
-    branches:
-      - master
-      - signatures-adapter
-    types:
-      - completed
-
+on: push
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   build-and-push-server-image:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     permissions:
       contents: read
       packages: write
@@ -60,7 +48,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   build-and-push-gateway-image:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     permissions:
       contents: read
       packages: write
@@ -99,7 +87,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   build-and-push-auth-image:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     permissions:
       contents: read
       packages: write
@@ -138,7 +126,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   build-and-push-admin-image:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     permissions:
       contents: read
       packages: write
